@@ -4,9 +4,9 @@
 
 What happens to engine speed when a car shifts up? In the simulation below, the engine slows down at each upshift while the vehicle continues to accelerate. Aquila makes both signals visible alongside the gear selected by the transmission controller.
 
-[**Watch the 25-second replay**](aquila-replay.mp4) · [View the Unity cockpit](unity-cockpit.png)
+[**Download the 25-second replay (MP4, 0.9 MB)**](https://github.com/souhailbaccouche23593968-ship-it/DCT-7-Speed-Showcase/raw/refs/heads/main/aquila-replay.mp4) · [View the Unity cockpit](unity-cockpit.png)
 
-[![Recorded acceleration run with vehicle speed in turquoise and engine speed in orange. Seventh gear first appears at 40.45 simulated seconds.](seven-gears.png)](aquila-replay.mp4)
+![Recorded acceleration run with vehicle speed in turquoise and engine speed in orange. Seventh gear first appears at 40.45 simulated seconds.](seven-gears.png)
 
 The chart covers a **95-second simulation**. The numbered markers show when each gear first appeared in the recorded data. Seventh gear was first recorded at **40.45 s**, at about **178.5 km/h**. The simulated vehicle continued accelerating and reached **196.69 km/h** during this run.
 
@@ -16,13 +16,10 @@ The video opens with a still of the Unity cockpit. It then replays the first 48 
 
 In the interactive bench, Unity sends the driver’s pedal inputs through ROS 2. Simulink computes the transmission and vehicle response. The cockpit displays the resulting speed, engine speed and gear so the driver can adjust the next input.
 
-```mermaid
-flowchart LR
-    A["Unity cockpit"] -->|Pedal inputs| B["ROS 2 Jazzy"]
-    B -->|Driver commands| C["Simulink · Controller and powertrain"]
-    C -->|Vehicle state| B
-    B -->|Dashboard feedback| A
-```
+| Unity cockpit | ROS 2 Jazzy | Simulink |
+| --- | :---: | --- |
+| Driver presses the accelerator or brake | **Commands →** | Controller selects a gear and coordinates the clutches |
+| Driver sees speed, rpm and engaged gear | **← Feedback** | Powertrain model computes the vehicle response |
 
 ![Unity cockpit in standby, showing the simulated test track and the Comfort and Sport controls](unity-cockpit.png)
 
